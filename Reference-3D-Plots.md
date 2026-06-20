@@ -1,7 +1,5 @@
 # Docs Plot3D
 
-> Imported from Trac page `docs_plot3d`. Source: [https://genapp.rocks/wiki/wiki/docs_plot3d](https://genapp.rocks/wiki/wiki/docs_plot3d). Review age and examples before treating as current.
-
 # plot3d field info
 - plot3d support for the module.json
 ```
@@ -119,7 +117,7 @@
 ```
 
   - produced graph (with above example)
-  ![plot3d_1.png](https://genapp.rocks/wiki/raw-attachment/wiki/docs_plot3d/plot3d_1.png)
+  ![plot3d_1.png](images/plot3d_1.png)
 
 - for full documentation and more examples see https://plot.ly/javascript/ (search for 3D plots):
   - https://plot.ly/javascript/3d-surface-plots/ for surface plots

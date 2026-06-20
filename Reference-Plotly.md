@@ -1,7 +1,5 @@
 # Docs Plotly
 
-> Imported from Trac page `docs_plotly`. Source: [https://genapp.rocks/wiki/wiki/docs_plotly](https://genapp.rocks/wiki/wiki/docs_plotly). Review age and examples before treating as current.
-
 # plotting with plotly in html5 target language
 - requires genappalpha revision 1469
 

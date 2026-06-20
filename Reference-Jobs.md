@@ -1,7 +1,5 @@
 # Docs Jobs
 
-> Imported from Trac page `docs_jobs`. Source: [https://genapp.rocks/wiki/wiki/docs_jobs](https://genapp.rocks/wiki/wiki/docs_jobs). Review age and examples before treating as current.
-
 # jobs and the job manager
 
 ## submission info

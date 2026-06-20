@@ -1,7 +1,5 @@
 # Docs Dir Layout
 
-> Imported from Trac page `docs_dir_layout`. Source: [https://genapp.rocks/wiki/wiki/docs_dir_layout](https://genapp.rocks/wiki/wiki/docs_dir_layout). Review age and examples before treating as current.
-
 # directory layout
 
 - when generating a genapp application, the genapp tool is run from some directory BASEDIR 

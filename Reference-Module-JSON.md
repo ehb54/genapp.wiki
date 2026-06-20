@@ -1,11 +1,9 @@
 # Docs Module Fields
 
-> Imported from Trac page `docs_module_fields`. Source: [https://genapp.rocks/wiki/wiki/docs_module_fields](https://genapp.rocks/wiki/wiki/docs_module_fields). Review age and examples before treating as current.
-
-# module json
+# Module JSON
 
 - the module json describes the input and output for a wrapped executable module
-- many examples are found [here](https://genapp.rocks/wiki/browser/genapptest/modules)
+- historical `genapptest` examples are tracked on [Legacy GenAppTest Examples](Legacy-GenAppTest-Examples)
 
 ## current target languages
 - html5
@@ -33,7 +31,7 @@
 - "resource" : "xyz"
 - this module-specific attribute will override the global default "resourcedefault" attribute in the [application configuration json](Reference-AppConfig-JSON)
 - the attribute value must be defined in "resources" as described in the [application configuration json](Reference-AppConfig-JSON)
-- example in genapptest: data_interpolation
+- historical example in genapptest: data_interpolation
 
 ## submit policy
 - optional top-level attribute
@@ -43,14 +41,14 @@
 - "submitpolicy" : "all" 
   - anyone (logged in or not) can submit this module
 - this module-specific attribute will override the global default "submitpolicy" in the [application configuration json](Reference-AppConfig-JSON)
-- example in genapptest: align
+- historical example in genapptest: align
 
 ## unique run directory
 - optional top-level attribute
   - i.e., in module.json, not under fields
 - "uniquedir" : "on" 
 - see more about projects and files [here](Archive-Trac-docs-projects-files)
-- example in genapptest: data_interpolation
+- historical example in genapptest: data_interpolation
 
 ## specified project - html5-only
 - for the case when each run should get a specified project identifier
@@ -162,21 +160,21 @@
   - module entry id's must be unique
   - html5-only should only be temporary until the feature is ported to other languages
   - decimal number values for min, max etc *must* begin with a digit: e.g.  .5 is not a valid number and will not behave as expected. 
-||name||input support||output support||append (output-only)[[br]]primarily for messaging)||default (input-only)||min (input-only)||max (input-only)||step (input-only)||required (input-only)||repeater (input-only)||help [[br]] (example [calculate:calculate_2](https://genapp.rocks/wiki/browser/genapptest/modules/calculate_2.json), [analysis:pm](https://genapp.rocks/wiki/browser/genapptest/modules/pm.json))||notes||genapptest example||
-||integer||yes||yes||yes||no||yes||yes||html5-only||yes||html5-only||html5-only||[more info including sync](Archive-Trac-fieldnotes-integer) ||[tools:center](https://genapp.rocks/wiki/browser/genapptest/modules/center.json) [[br]]repeater example [interact:interact_1](https://genapp.rocks/wiki/browser/genapptest/modules/interact_1.json) [[br]]step example [tools:center](https://genapp.rocks/wiki/browser/genapptest/modules/center.json)||
-||float||yes||yes||no||yes||yes||yes||html5-only||yes||no||html5-only|| ||[tools:center](https://genapp.rocks/wiki/browser/genapptest/modules/center.json)||
-||text||yes||yes||no||yes||no||no||no||yes||no||html5-only|| ||[build:build_1](https://genapp.rocks/wiki/browser/genapptest/modules/build_1.json)||
-||textarea||yes||yes||html5-only||yes||no||no||no||yes||no||html5-only||multiline default input not yet supported||[build:build_2](https://genapp.rocks/wiki/browser/genapptest/modules/build_2.json)||
-||checkbox||yes||yes||no||no||no||no||no||yes||html5-only||html5-only||additional 'checked' attribute||[build:build_2](https://genapp.rocks/wiki/browser/genapptest/modules/build_2.json)[[br]]repeater example [calculate:calculate_1](https://genapp.rocks/wiki/browser/genapptest/modules/build_2.json)||
-||radio||yes||yes||no||no||no||no||no||yes||no||html5-only||one entry for each button[[br]]name is the name of the radio button (common for all members)[[br]]||[build:build_2](https://genapp.rocks/wiki/browser/genapptest/modules/build_2.json)||
-||listbox||yes||no||no||yes||no||no||no||no||html5-only||html5-only||no required attribute, but it will always have a value [[br]]row spacing minor layout issue on repeater||[build:build_2](https://genapp.rocks/wiki/browser/genapptest/modules/build_2.json) [[br]]repeater example [calculate:calculate_2](https://genapp.rocks/wiki/browser/genapptest/modules/calculate_2.json)||
-||plot2d||no||yes||no||no||no||no||no||no||no||html5-only||[more info](Reference-2D-Plots) ||[tools:data_interpolation](https://genapp.rocks/wiki/browser/genapptest/modules/data_interpolation.json)||
-||atomicstructure||no||yes||no||no||no||no||no||no||no||html5-only||[more info](Archive-Trac-docs-atomicstructure) ||[tools:data_interpolation](https://genapp.rocks/wiki/browser/genapptest/modules/data_interpolation.json)||
-||file||yes||yes||no||no||no||no||no||yes||no||html5-only||additional multiple attribute(input-only)||[simulate:simulate_1](https://genapp.rocks/wiki/browser/genapptest/modules/simulate_1.json)||
-||lrfile||html5-only||html5-only||no||no||no||no||no||yes||no||html5-only||[more info](Archive-Trac-fieldnotes-lrfile)[[br]]"multiple" attribute not yet supported||[tools:filetest](https://genapp.rocks/wiki/browser/genapptest/modules/filetest.json)||
-||rfile||html5-only||html5-only||no||no||no||no||no||yes||no||html5-only||[more info](Archive-Trac-fieldnotes-rfile)[[br]]"multiple" attribute not yet supported||[tools:filetest](https://genapp.rocks/wiki/browser/genapptest/modules/filetest.json)||
-||rpath||html5-only||html5-only||no||no||no||no||no||yes||no||html5-only||[more info](Archive-Trac-fieldnotes-rpath)[[br]]"multiple" attribute not yet supported||[tools:filetest](https://genapp.rocks/wiki/browser/genapptest/modules/filetest.json)||
-||label||html5-only||html5-only||no||yes*||no||no||no||no||no||html5-only||*can be header1,2,3,4 or blank||[interact:interact_2](https://genapp.rocks/wiki/browser/genapptest/modules/interact_2.json)||
-||hidden||html5-only||no||no||yes||no||no||no||no||no||no||this is primarily to pass a value in json to the executable||[analysis:pm](https://genapp.rocks/wiki/browser/genapptest/modules/pm.json)||
+||name||input support||output support||append (output-only)[[br]]primarily for messaging)||default (input-only)||min (input-only)||max (input-only)||step (input-only)||required (input-only)||repeater (input-only)||help [[br]] examples||notes||historical genapptest example||
+||integer||yes||yes||yes||no||yes||yes||html5-only||yes||html5-only||html5-only||[more info including sync](Archive-Trac-fieldnotes-integer) ||[Legacy GenAppTest Examples](Legacy-GenAppTest-Examples)||
+||float||yes||yes||no||yes||yes||yes||html5-only||yes||no||html5-only|| ||[Legacy GenAppTest Examples](Legacy-GenAppTest-Examples)||
+||text||yes||yes||no||yes||no||no||no||yes||no||html5-only|| ||[Legacy GenAppTest Examples](Legacy-GenAppTest-Examples)||
+||textarea||yes||yes||html5-only||yes||no||no||no||yes||no||html5-only||multiline default input not yet supported||[Legacy GenAppTest Examples](Legacy-GenAppTest-Examples)||
+||checkbox||yes||yes||no||no||no||no||no||yes||html5-only||html5-only||additional 'checked' attribute||[Legacy GenAppTest Examples](Legacy-GenAppTest-Examples)||
+||radio||yes||yes||no||no||no||no||no||yes||no||html5-only||one entry for each button[[br]]name is the name of the radio button (common for all members)[[br]]||[Legacy GenAppTest Examples](Legacy-GenAppTest-Examples)||
+||listbox||yes||no||no||yes||no||no||no||no||html5-only||html5-only||no required attribute, but it will always have a value [[br]]row spacing minor layout issue on repeater||[Legacy GenAppTest Examples](Legacy-GenAppTest-Examples)||
+||plot2d||no||yes||no||no||no||no||no||no||no||html5-only||[more info](Reference-2D-Plots) ||[Legacy GenAppTest Examples](Legacy-GenAppTest-Examples)||
+||atomicstructure||no||yes||no||no||no||no||no||no||no||html5-only||[more info](Archive-Trac-docs-atomicstructure) ||[Legacy GenAppTest Examples](Legacy-GenAppTest-Examples)||
+||file||yes||yes||no||no||no||no||no||yes||no||html5-only||additional multiple attribute(input-only)||[Legacy GenAppTest Examples](Legacy-GenAppTest-Examples)||
+||lrfile||html5-only||html5-only||no||no||no||no||no||yes||no||html5-only||[more info](Archive-Trac-fieldnotes-lrfile)[[br]]"multiple" attribute not yet supported||[Legacy GenAppTest Examples](Legacy-GenAppTest-Examples)||
+||rfile||html5-only||html5-only||no||no||no||no||no||yes||no||html5-only||[more info](Archive-Trac-fieldnotes-rfile)[[br]]"multiple" attribute not yet supported||[Legacy GenAppTest Examples](Legacy-GenAppTest-Examples)||
+||rpath||html5-only||html5-only||no||no||no||no||no||yes||no||html5-only||[more info](Archive-Trac-fieldnotes-rpath)[[br]]"multiple" attribute not yet supported||[Legacy GenAppTest Examples](Legacy-GenAppTest-Examples)||
+||label||html5-only||html5-only||no||yes*||no||no||no||no||no||html5-only||*can be header1,2,3,4 or blank||[Legacy GenAppTest Examples](Legacy-GenAppTest-Examples)||
+||hidden||html5-only||no||no||yes||no||no||no||no||no||no||this is primarily to pass a value in json to the executable||[Legacy GenAppTest Examples](Legacy-GenAppTest-Examples)||
 ||html||no||html5-only||no||yes||no||no||no||no||no||no||allows html output||none currently, but it's a typical field layout||
-||progress||no||html5-only||no||no||no||yes (for output)||no||no||no||no||progress bar default ranges is 0 to 1.0, setting max to a positive value will make the range 0-max||[tools:center](https://genapp.rocks/wiki/browser/genapptest/modules/center.json)||
+||progress||no||html5-only||no||no||no||yes (for output)||no||no||no||no||progress bar default ranges is 0 to 1.0, setting max to a positive value will make the range 0-max||[Legacy GenAppTest Examples](Legacy-GenAppTest-Examples)||

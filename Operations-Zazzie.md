@@ -1,7 +1,5 @@
 # Genapp Zazzie
 
-> Imported from Trac page `genapp_zazzie`. Source: [https://genapp.rocks/wiki/wiki/genapp_zazzie](https://genapp.rocks/wiki/wiki/genapp_zazzie). Review age and examples before treating as current.
-
 # genapp zazzie notes
 
 ## system setup info

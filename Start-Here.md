@@ -18,6 +18,7 @@ Use this page as the clean entry point into the migrated GenApp documentation.
 - [menu.json](Reference-Menu-JSON)
 - [module JSON](Reference-Module-JSON)
 - [appconfig.json](Reference-AppConfig-JSON)
+- [Legacy GenAppTest examples](Legacy-GenAppTest-Examples)
 
 ## Maintainers
 

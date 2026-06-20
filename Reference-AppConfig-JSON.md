@@ -1,7 +1,5 @@
 # Docs Appconfig
 
-> Imported from Trac page `docs_appconfig`. Source: [https://genapp.rocks/wiki/wiki/docs_appconfig](https://genapp.rocks/wiki/wiki/docs_appconfig). Review age and examples before treating as current.
-
 # application configuration json
 
 - this is currently for the html5 language setup (could be enabled in other languages execution models)

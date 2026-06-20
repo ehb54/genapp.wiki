@@ -1,7 +1,5 @@
 # Docs OAuth2
 
-> Imported from Trac page `docs_oauth2`. Source: [https://genapp.rocks/wiki/wiki/docs_oauth2](https://genapp.rocks/wiki/wiki/docs_oauth2). Review age and examples before treating as current.
-
 # Background
 The OAuth 2.0 authorization framework enables a third-party
 application (Google,Facebook etc.) to obtain limited access to an HTTP service, either on

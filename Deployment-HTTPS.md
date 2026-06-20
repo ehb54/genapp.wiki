@@ -1,7 +1,5 @@
 # Docs Https
 
-> Imported from Trac page `docs_https`. Source: [https://genapp.rocks/wiki/wiki/docs_https](https://genapp.rocks/wiki/wiki/docs_https). Review age and examples before treating as current.
-
 # Securing your gateway with https
 
 - If you are running a public web server, it is important to secure it!

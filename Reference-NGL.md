@@ -1,14 +1,12 @@
 # Docs Ngl
 
-> Imported from Trac page `docs_ngl`. Source: [https://genapp.rocks/wiki/wiki/docs_ngl](https://genapp.rocks/wiki/wiki/docs_ngl). Review age and examples before treating as current.
-
 # NGL molecular viewer
 
 - requires genappalpha rev XXXX
 
 - [NGL](http://nglviewer.org) provides a WebGL based molecular viewer
 - examples
-  - ![ngltest1.png](https://genapp.rocks/wiki/raw-attachment/wiki/docs_ngl/ngltest1.png)
+  - ![ngltest1.png](images/ngltest1.png)
   - module json (note height & width must be specified, else the viewer will have no size):
 ```
      ...

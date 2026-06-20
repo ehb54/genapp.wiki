@@ -14,7 +14,6 @@
 - [Docs Https](Deployment-HTTPS)
 - [Docs Openstack](Deployment-OpenStack)
 - [Docs Vbox](Archive-Trac-docs-vbox)
-- [Docs Vm Add From Svn](Archive-Trac-docs-vm-add-from-svn)
 - [Genapp Zazzie](Operations-Zazzie)
 - [Jetstream](Archive-Trac-jetstream)
 - [Jetstream Openstack](Archive-Trac-jetstream-openstack)

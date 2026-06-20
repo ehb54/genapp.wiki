@@ -1,7 +1,5 @@
 # Docs Openstack
 
-> Imported from Trac page `docs_openstack`. Source: [https://genapp.rocks/wiki/wiki/docs_openstack](https://genapp.rocks/wiki/wiki/docs_openstack). Review age and examples before treating as current.
-
 # running modules on Jetstream with OpenStack clusters
 
 - experimental and in genappalpha rev > 1157

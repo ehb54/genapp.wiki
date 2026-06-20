@@ -1,7 +1,5 @@
 # Developer Notes
 
-> Imported from Trac page `developer_notes`. Source: [https://genapp.rocks/wiki/wiki/developer_notes](https://genapp.rocks/wiki/wiki/developer_notes). Review age and examples before treating as current.
-
 # Technical developer notes
 
 - these are primarily for developers of the genapp tool itself, not for the users of the framework

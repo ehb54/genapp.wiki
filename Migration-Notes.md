@@ -1,6 +1,6 @@
 # Migration Notes
 
-This GitHub wiki was created from the GenApp Trac wiki at `https://genapp.rocks/wiki`.
+This GitHub wiki was created from the previous GenApp Trac wiki.
 
 ## What Was Imported
 
@@ -17,7 +17,7 @@ Some legacy constructs may still need manual cleanup:
 
 - Trac tables using `||` syntax
 - old attachment references
-- stale SVN URLs
+- stale historical source-control URLs in archive-only pages
 - old project-specific instructions
 - installation commands for obsolete operating systems
 

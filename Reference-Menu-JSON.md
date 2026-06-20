@@ -1,11 +1,9 @@
 # Docs Menu
 
-> Imported from Trac page `docs_menu`. Source: [https://genapp.rocks/wiki/wiki/docs_menu](https://genapp.rocks/wiki/wiki/docs_menu). Review age and examples before treating as current.
-
-# menu json
+# Menu JSON
  
 - the menu organizes modules
-- see [genapptest/menu.json](https://genapp.rocks/wiki/browser/genapptest/menu.json) for an example
+- see [Legacy GenAppTest Examples](Legacy-GenAppTest-Examples) for the historical `genapptest/menu.json` example
  
 ## menu help
 - help for the menu json can be added for each menu level entry with the "help" : "help text..." name value pair.

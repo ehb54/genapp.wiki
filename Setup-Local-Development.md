@@ -1,16 +1,18 @@
 # Setup Local Development System
 
-> Imported from Trac page `setup_dev_system`. Source: [https://genapp.rocks/wiki/wiki/setup_dev_system](https://genapp.rocks/wiki/wiki/setup_dev_system). Review age and examples before treating as current.
-
-# setup local development system
+# Setup Local Development System
 - if you plan to install the html5/php target, it is much better to use a 64 bit OS since mongodb is severely restricted with 32 bit.
 
-- check out genapp source code and a test instance 
+- check out the GenApp source code from GitHub
 ```
 cd ~
-svn co svn://svn.genapp.rocks/svn/base/genapp genapp
-svn co svn://svn.genapp.rocks/svn/base/genapptest YOUR_APPLICATION_NAME_ONLY_ALPHANUMERIC
+git clone https://github.com/ehb54/genapp.git
+cd genapp
 ```
+- the active/default branch is `php7designer`
+- create or copy an application directory separately; older examples refer to
+  the historical `genapptest` application, which has not yet been imported into
+  the GitHub source tree
 
 - set your environment
   - bash
@@ -25,7 +27,7 @@ svn co svn://svn.genapp.rocks/svn/base/genapptest YOUR_APPLICATION_NAME_ONLY_ALP
  setenv PATH $GENAPP/bin:$PATH
 ```
 
-  - what follows is all in YOUR_APPLICATION_NAME_ONLY_ALPHANUMERIC subdirectory
+  - what follows is all in your application subdirectory
 
   - copy directives.json.template to directives.json and edit
   - for html5 target language: copy appconfig.json.template to appconfig.json and edit

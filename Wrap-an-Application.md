@@ -1,7 +1,5 @@
 # Wrap an Application
 
-> Imported from Trac page `wrapanapp`. Source: [https://genapp.rocks/wiki/wiki/wrapanapp](https://genapp.rocks/wiki/wiki/wrapanapp). Review age and examples before treating as current.
-
 # extremely basic instructions to wrap an application
 - from your base directory
   - edit directives.json

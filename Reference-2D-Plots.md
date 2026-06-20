@@ -1,7 +1,5 @@
 # Docs Plot2D
 
-> Imported from Trac page `docs_plot2d`. Source: [https://genapp.rocks/wiki/wiki/docs_plot2d](https://genapp.rocks/wiki/wiki/docs_plot2d). Review age and examples before treating as current.
-
 # plot2d field info
 - [alternative Bokeh ploting](Archive-Trac-docs-plot-bokeh)
 ## module.json info
@@ -124,7 +122,7 @@
 ```
 
 - example in genapptest data_interpolation
-![plot2d.png](https://genapp.rocks/wiki/raw-attachment/wiki/docs_plot2d/plot2d.png)
+![plot2d.png](images/plot2d.png)
 - note that the plot data has to go over the "wire", so limiting the number of significant digits can speed up the user experience
   - e.g. instead of [1.000000001,3.1415926535] maybe [1,3.14159] 
 
@@ -160,7 +158,7 @@
 - [flot examples for errorbars](http://www.flotcharts.org/flot/examples/series-errorbars/index.html)
   - note: we don't currently support other than the "-" caps, but can if you would like, please [get in touch](Archive-Trac-join)
 - simple example with one curve with errorbars
-![ploteb.png](https://genapp.rocks/wiki/raw-attachment/wiki/docs_plot2d/ploteb.png)
+![ploteb.png](images/ploteb.png)
 - here some specifications pulled from the plugin source:
 ```
 Copyright (c) 2007-2014 IOLA and Ole Laursen.

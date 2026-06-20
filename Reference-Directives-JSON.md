@@ -1,10 +1,10 @@
 # Docs Directives
 
-> Imported from Trac page `docs_directives`. Source: [https://genapp.rocks/wiki/wiki/docs_directives](https://genapp.rocks/wiki/wiki/docs_directives). Review age and examples before treating as current.
+# directives.json Information
 
-# directives.json information
-
-The [directives.json](https://genapp.rocks/wiki/browser/genapptest/directives.json.template) file provides multiple control and configuration directives for the generation of the application[s]
+The `directives.json` file provides multiple control and configuration
+directives for application generation. Historical `genapptest` examples are
+tracked on [Legacy GenAppTest Examples](Legacy-GenAppTest-Examples).
 
 
 ## documentation tab

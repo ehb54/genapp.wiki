@@ -53,4 +53,3 @@ Core GenApp reference pages migrated from the Trac `docs_*` cluster.
 - [Docs User Css](Archive-Trac-docs-user-css)
 - [Docs Value Js](Archive-Trac-docs-value-js)
 - [Docs Vbox](Archive-Trac-docs-vbox)
-- [Docs Vm Add From Svn](Archive-Trac-docs-vm-add-from-svn)

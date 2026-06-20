@@ -1,18 +1,28 @@
 # Get GenApp
 
-> Imported from Trac page `get`. Source: [https://genapp.rocks/wiki/wiki/get](https://genapp.rocks/wiki/wiki/get). Review age and examples before treating as current.
+# Get GenApp
 
-# GET GenApp
+The current GenApp source is hosted on GitHub:
 
-The main GenApp source is currently in a subversion repository svn://svn.genapp.rocks/svn/base/genapp
+```sh
+git clone https://github.com/ehb54/genapp.git
+cd genapp
+```
 
-The latest GenApp source is currently in a subversion repository svn://svn.genapp.rocks/svn/base/genappalpha
+The active/default development branch is `php7designer`. A normal clone of the
+GitHub repository should check out that branch automatically. For an existing
+clone, use:
+
+```sh
+git fetch origin
+git switch php7designer
+```
 
 If you wish simply to run a local instance and are not interested in web based targets, you can [follow the instructions here](Setup-Local-Development).
 
 If you wish to setup GenApp for generating web targets, you will need to [follow the instructions here](Install-GenApp).
 
-GenApp is also available in a [container on dockerhub](Archive-Trac-instance-dockerhub)
+Historical container notes are preserved in the [DockerHub archive page](Archive-Trac-instance-dockerhub).
 
 The following prepared VM images for GenApp are available:
 - [Jetstream Atmosphere instructions](Archive-Trac-instance-jetstream-atmosphere)

@@ -1,8 +1,6 @@
 # Install
 
-> Imported from Trac page `install`. Source: [https://genapp.rocks/wiki/wiki/install](https://genapp.rocks/wiki/wiki/install). Review age and examples before treating as current.
-
-# installing an instance of genapp
+# Installing an Instance of GenApp
 
 - if you are simply installing a local instance without a webserver, you could follow [these instructions](Setup-Local-Development)
 
@@ -15,7 +13,7 @@
   - Scientific Linux 7.2, 7.3 & CernVM 64 bit
 - if you have another target of interest or run into any issues during the install process please [get in touch](Archive-Trac-join)
 - if you have mighty linux prowess, you can try to [install all the pieces by yourself](Setup-Local-Development)
-  - if so, you might want to also look at the install code in [bash](https://genapp.rocks/wiki/browser/genapp/sbin/install) and [perl](https://genapp.rocks/wiki/browser/genapp/sbin/install.pl)
+  - if so, you might want to also look at the install code in [bash](https://github.com/ehb54/genapp/blob/php7designer/sbin/install) and [perl](https://github.com/ehb54/genapp/blob/php7designer/sbin/install.pl)
 
 ## what this will do to your system
 - proper versions of apache-httpd, php, mongodb will be installed
@@ -37,16 +35,16 @@
 ## steps for an automated install
 - you will need sudo access setup for your user
 - check the special system specific notes below before starting
-- install subversion and checkout the genapp code into /src/genapp (you can change the directory if you wish, but all the notes below refer to this path, so substitute your chosen path)
-  - NB. if you wish to install the older version of genapp instead of genappalpha, replace the {{{svn co svn://svn.genapp.rocks/svn/base/genappalpha genapp}}}  with {{{svn co svn://svn.genapp.rocks/svn/base/genapp genapp}}} below
+- install Git and clone the GenApp code into `/src/genapp` (you can change the directory if you wish, but all the notes below refer to this path, so substitute your chosen path)
+  - The active/default branch is `php7designer`.
   - Ubuntu 14.04, 16.04 & 18.04 LTS 64 bit
-  - $ {{{sudo apt-get update && sudo apt-get -y install subversion build-essential libssl-dev bc && sudo mkdir /src && sudo chmod a+rwx /src && cd /src && svn co svn://svn.genapp.rocks/svn/base/genappalpha genapp}}}
+  - $ {{{sudo apt-get update && sudo apt-get -y install git build-essential libssl-dev bc && sudo mkdir /src && sudo chmod a+rwx /src && cd /src && git clone https://github.com/ehb54/genapp.git}}}
   - Centos 6.7, 6.8, 7.2, 7.3, 7.4, 7.5, 7.6 & RedHat 6.7, 6.8 64 bit
-  - $ {{{sudo yum install -y subversion openssl-devel bc bind-utils && sudo yum -y groupinstall 'Development tools' && sudo mkdir /src && sudo chmod a+rwx /src && cd /src && svn co svn://svn.genapp.rocks/svn/base/genappalpha genapp}}}
+  - $ {{{sudo yum install -y git openssl-devel bc bind-utils && sudo yum -y groupinstall 'Development tools' && sudo mkdir /src && sudo chmod a+rwx /src && cd /src && git clone https://github.com/ehb54/genapp.git}}}
   - RedHat 7.5 64 bit
-  - $ {{{sudo yum groups mark install 'Development tools' && sudo yum groups mark convert 'Development tools' && sudo yum -y groupinstall 'Development tools' && sudo yum install -y subversion openssl-devel bc bind-utils && sudo mkdir /src && sudo chmod a+rwx /src && cd /src && svn co svn://svn.genapp.rocks/svn/base/genappalpha genapp}}}
+  - $ {{{sudo yum groups mark install 'Development tools' && sudo yum groups mark convert 'Development tools' && sudo yum -y groupinstall 'Development tools' && sudo yum install -y git openssl-devel bc bind-utils && sudo mkdir /src && sudo chmod a+rwx /src && cd /src && git clone https://github.com/ehb54/genapp.git}}}
   - Scientific Linux 7.2, 7.3 & CernVM 64 bit
-  - $ {{{sudo yum install -y subversion openssl-devel && sudo yum -y groupinstall 'Development tools' && sudo mkdir /src && sudo chmod a+rwx /src && cd /src && svn co svn://svn.genapp.rocks/svn/base/genappalpha genapp}}}
+  - $ {{{sudo yum install -y git openssl-devel && sudo yum -y groupinstall 'Development tools' && sudo mkdir /src && sudo chmod a+rwx /src && cd /src && git clone https://github.com/ehb54/genapp.git}}}
 
 - begin the install process
   - $ {{{/src/genapp/sbin/install}}}
