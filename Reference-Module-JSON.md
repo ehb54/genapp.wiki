@@ -160,6 +160,7 @@
   - module entry id's must be unique
   - html5-only should only be temporary until the feature is ported to other languages
   - decimal number values for min, max etc *must* begin with a digit: e.g.  .5 is not a valid number and will not behave as expected. 
+  - dynamic output groups are html5-only and currently support `html` and `plotly`; see [Dynamic Outputs](Reference-Dynamic-Outputs)
 ||name||input support||output support||append (output-only)[[br]]primarily for messaging)||default (input-only)||min (input-only)||max (input-only)||step (input-only)||required (input-only)||repeater (input-only)||help [[br]] examples||notes||historical genapptest example||
 ||integer||yes||yes||yes||no||yes||yes||html5-only||yes||html5-only||html5-only||[more info including sync](Archive-Trac-fieldnotes-integer) ||[Legacy GenAppTest Examples](Legacy-GenAppTest-Examples)||
 ||float||yes||yes||no||yes||yes||yes||html5-only||yes||no||html5-only|| ||[Legacy GenAppTest Examples](Legacy-GenAppTest-Examples)||

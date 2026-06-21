@@ -16,6 +16,7 @@ Core GenApp reference pages migrated from the Trac `docs_*` cluster.
 - [Docs Defaults](Archive-Trac-docs-defaults)
 - [Docs Dir Layout](Reference-Directory-Layout)
 - [Docs Directives](Reference-Directives-JSON)
+- [Docs Dynamic Outputs](Reference-Dynamic-Outputs)
 - [Docs Docker](Deployment-Docker)
 - [Docs Extended Defaults](Archive-Trac-docs-extended-defaults)
 - [Docs Fields Details](Archive-Trac-docs-fields-details)

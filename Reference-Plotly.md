@@ -4,6 +4,7 @@
 - requires genappalpha revision 1469
 
 - the output type "plotly" should support the full range of plotly plots
+- Plotly can also be used as a bounded dynamic output group when the number of plots is known only at runtime; see [Dynamic Outputs](Reference-Dynamic-Outputs)
 ## module.json info
 - in your module json fields, add an output type:plotly
 ```

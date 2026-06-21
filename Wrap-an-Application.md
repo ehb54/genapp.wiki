@@ -7,6 +7,7 @@
   - edit modules/*.json
   - create application executable json wrappers in bin/
   - NB: executable **must** only output valid json to stdout
+  - when the number of html reports or Plotly plots is not known until runtime, declare a bounded [dynamic output](Reference-Dynamic-Outputs)
   - run $ genapp.pl
   - html output should be available via web interface 
   - eg 

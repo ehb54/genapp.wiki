@@ -18,6 +18,7 @@ These pages are primarily for maintainers of the GenApp generator and runtime.
 - [Dn Prefix](Archive-Trac-dn-prefix)
 - [Dn Pull](Archive-Trac-dn-pull)
 - [Dn Rt](Archive-Trac-dn-rt)
+- [Dynamic Outputs](Reference-Dynamic-Outputs)
 - [Dn Rbash](Archive-Trac-dn-rbash)
 - [Dn Quota](Archive-Trac-dn-quota)
 - [Dn User Levels](Archive-Trac-dn-user-levels)
