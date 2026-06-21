@@ -74,6 +74,16 @@ Example:
 
 By default, a new dynamic update replaces previously generated instances for that group. Use `"replace": false` in the group object when a partial update should leave existing instances in place.
 
+If a wrapper returns an empty dynamic group, GenApp clears any existing generated instances for that group and hides the group container:
+
+```
+{
+    "dynamic_plot": {
+        "items": []
+    }
+}
+```
+
 ## Constraints
 
 - Dynamic outputs are html5-only.
@@ -86,9 +96,13 @@ By default, a new dynamic update replaces previously generated instances for tha
 
 ## Runtime Behavior
 
-GenApp generates only the dynamic group container statically. Runtime data creates child output fields inside that group, then routes each child value through the existing output renderer for the declared type.
+GenApp generates only the dynamic group container statically. Dynamic groups start hidden; runtime data creates child output fields inside that group, routes each child value through the existing output renderer for the declared type, and shows the group when at least one item is rendered.
 
-Resetting the module output removes generated dynamic instances and clears their saved last/default value state.
+Resetting the module output removes generated dynamic instances, hides the group, and clears their saved last/default value state.
+
+`repeat` may be used on a dynamic output group as a group visibility rule. It does not make generated output items participate in the full input repeater system. Output items remain job-result objects returned by the wrapper, which avoids making completed results depend on live form state during reattach, stale-input editing, or result review.
+
+If a wrapper returns a key for a declared dynamic output group whose field is inactive or not present in the current output DOM, GenApp clears any existing instances for that group and does not report it as a generic unexpected result. The wrapper should still avoid returning inactive groups unless it is explicitly clearing them; non-empty inactive updates are treated as developer diagnostics rather than user-facing result errors.
 
 `matplotlib` dynamic outputs render as iframe instances and update by setting the iframe `src` from the item value.
 
