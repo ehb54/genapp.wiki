@@ -2,7 +2,15 @@
 
 Dynamic outputs let an html5 module declare one output group and create a bounded set of output instances at runtime. This is for executables that do not know the exact number of reports or plots until the job runs.
 
-The first supported dynamic output types are `html` and `plotly`.
+Supported dynamic output types are:
+
+- simple content: `html`, `textarea`
+- scalar fields: `text`, `integer`, `float`, `email`
+- media and files: `image`, `video`, `file`
+- progress: `progress`
+- plots/viewers: `plotly`, `plot2d`, `bokeh`, `plot3d`, `ngl`, `atomicstructure`
+
+For downloadable artifacts, use module field `type: file`. If the field also has `multiple: true`, the dynamic child uses the existing `filelinkm` runtime renderer.
 
 ## Module JSON
 
@@ -11,6 +19,7 @@ Declare a normal output field and add:
 - `dynamicoutput`: set to `true`
 - `idprefix`: required prefix for generated instance ids
 - `max`: required positive integer cap on generated instances
+- optional trusted renderer settings such as `width`, `height`, `multiple`, `append`, `rows`, `cols`, plot controls, or viewer settings, depending on the output type
 
 Example:
 
@@ -69,14 +78,14 @@ By default, a new dynamic update replaces previously generated instances for tha
 
 - Dynamic outputs are html5-only.
 - The field must have `role: output`.
-- The first implementation supports `type: html` and `type: plotly`.
+- Supported module JSON types are `html`, `plotly`, `image`, `video`, `file`, `textarea`, `text`, `integer`, `float`, `email`, `progress`, `plot2d`, `bokeh`, `plot3d`, `ngl`, and `atomicstructure`.
 - `max` is required and limits the number of items rendered.
 - `idprefix` is required and must be a valid safe identifier.
 - If an item omits `id`, GenApp generates ids as `idprefix_1`, `idprefix_2`, and so on.
+- Runtime result JSON may provide item data, labels, and safe explicit item ids. It must not provide renderer type, arbitrary templates, executable setup code, or untrusted field metadata.
 
 ## Runtime Behavior
 
 GenApp generates only the dynamic group container statically. Runtime data creates child output fields inside that group, then routes each child value through the existing output renderer for the declared type.
 
 Resetting the module output removes generated dynamic instances and clears their saved last/default value state.
-
