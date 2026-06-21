@@ -8,7 +8,7 @@ Supported dynamic output types are:
 - scalar fields: `text`, `integer`, `float`, `email`
 - media and files: `image`, `video`, `file`
 - progress: `progress`
-- plots/viewers: `plotly`, `plot2d`, `bokeh`, `plot3d`, `ngl`, `atomicstructure`
+- plots/viewers: `plotly`, `plot2d`, `bokeh`, `matplotlib`, `plot3d`, `ngl`, `atomicstructure`
 
 For downloadable artifacts, use module field `type: file`. If the field also has `multiple: true`, the dynamic child uses the existing `filelinkm` runtime renderer.
 
@@ -78,7 +78,7 @@ By default, a new dynamic update replaces previously generated instances for tha
 
 - Dynamic outputs are html5-only.
 - The field must have `role: output`.
-- Supported module JSON types are `html`, `plotly`, `image`, `video`, `file`, `textarea`, `text`, `integer`, `float`, `email`, `progress`, `plot2d`, `bokeh`, `plot3d`, `ngl`, and `atomicstructure`.
+- Supported module JSON types are `html`, `plotly`, `image`, `video`, `file`, `textarea`, `text`, `integer`, `float`, `email`, `progress`, `plot2d`, `bokeh`, `matplotlib`, `plot3d`, `ngl`, and `atomicstructure`.
 - `max` is required and limits the number of items rendered.
 - `idprefix` is required and must be a valid safe identifier.
 - If an item omits `id`, GenApp generates ids as `idprefix_1`, `idprefix_2`, and so on.
@@ -89,3 +89,7 @@ By default, a new dynamic update replaces previously generated instances for tha
 GenApp generates only the dynamic group container statically. Runtime data creates child output fields inside that group, then routes each child value through the existing output renderer for the declared type.
 
 Resetting the module output removes generated dynamic instances and clears their saved last/default value state.
+
+`matplotlib` dynamic outputs render as iframe instances and update by setting the iframe `src` from the item value.
+
+`ngl` dynamic outputs use the existing NGL viewer runtime path. The static NGL implementation creates an `NGL.Stage`, loads `loadname` with optional `loadparams`, adds a representation, and disposes the stage through `ga.ngl.clear()` during reset/removal.
