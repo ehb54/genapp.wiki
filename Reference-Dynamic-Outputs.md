@@ -92,4 +92,4 @@ Resetting the module output removes generated dynamic instances and clears their
 
 `matplotlib` dynamic outputs render as iframe instances and update by setting the iframe `src` from the item value.
 
-`ngl` dynamic outputs use the existing NGL viewer runtime path. The static NGL implementation creates an `NGL.Stage`, loads `loadname` with optional `loadparams`, adds a representation, and disposes the stage through `ga.ngl.clear()` during reset/removal.
+`ngl` dynamic outputs use the existing NGL viewer runtime path. Each item `value` should use the same payload documented in [NGL viewer](Reference-NGL): `loadname` is required, `loadparams` is optional, and `representation` defaults to `cartoon`. The runtime creates an `NGL.Stage`, loads `loadname` with optional `loadparams`, adds a representation, and disposes the stage through `ga.ngl.clear()` during reset/removal.
