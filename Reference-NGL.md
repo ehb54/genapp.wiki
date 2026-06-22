@@ -2,8 +2,6 @@
 
 # NGL molecular viewer
 
-- requires genappalpha rev XXXX
-
 - [NGL](http://nglviewer.org) provides a WebGL based molecular viewer
 - examples
   - ![ngltest1.png](images/ngltest1.png)
@@ -31,6 +29,48 @@
                     }
     ,"representation" : "cartoon"
 
+}
+```
+
+  - executable JSON output with single-representation parameters
+```
+{
+    "loadname"    : "myfile.pdb"
+    ,"loadparams" : {
+                       "ext" : "pdb"
+                       ,"asTrajectory" : true
+                    }
+    ,"representation" : "cartoon"
+    ,"representationParams" : {
+                                  "colorScheme" : "bfactor"
+                               }
+}
+```
+
+  - executable JSON output with multiple selection-specific representations
+```
+{
+    "loadname"    : "myfile.pdb"
+    ,"loadparams" : {
+                       "ext" : "pdb"
+                       ,"asTrajectory" : true
+                    }
+    ,"representations" : [
+                             {
+                                 "type" : "cartoon"
+                                 ,"params" : {
+                                                 "sele" : "all"
+                                                 ,"color" : "blue"
+                                              }
+                             }
+                             ,{
+                                 "type" : "cartoon"
+                                 ,"params" : {
+                                                 "sele" : "bfactor > 0.5"
+                                                 ,"color" : "red"
+                                              }
+                              }
+                         ]
 }
 ```
 
@@ -64,6 +104,15 @@
     trace
     tube
 ```
+    - "representationParams" is optional and is passed as the 2nd argument to `component.addRepresentation( type, params )`
+      - use this when a single representation needs parameters such as `colorScheme`
+    - "representations" is an optional array of objects with:
+      - "type" passed as the 1st argument to `component.addRepresentation()`
+      - "params" passed as the 2nd argument to `component.addRepresentation()`
+      - when present, `representations` is used instead of the single `representation` / `representationParams` form
+    - dynamic updates reload the current structure in the existing NGL widget
+      - this supports refreshed snapshots during a run
+      - it is not a true coordinate streaming transport
 
 - TO DO:
   - add trajectory controls
