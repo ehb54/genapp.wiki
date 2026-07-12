@@ -164,6 +164,7 @@
 - The helper executable receives JSON on stdin and must return JSON on stdout. Diagnostics should go to stderr.
 - The first implementation requires a logged-in web user and runs in a per-user project action directory: `results/users/<user>/<project>/_actions/<module>/<action>`.
 - If an action creates files that later belong to a run, the wrapper should treat them as prepared data and move or copy them into the run-name module folder during the normal submit/run step. Do not leave final run data only in the action scratch directory.
+- GenApp also keeps a standalone UI2/React-style hand-test page for this contract at `standalone/ui2-react-precheck/`.
 
 Example input field:
 
