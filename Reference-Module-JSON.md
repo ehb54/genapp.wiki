@@ -154,6 +154,56 @@
 ## rfile and lrfile
 - n.b. when a remote (server-side) file is given to the module's executable, only the path is given, a copy is not made in the job directory
 
+## action fields
+- `action` is an explicit input button for running a module-local helper executable before normal submit.
+- It is intended for pre-run checks, calculations from current form values, warnings, and field updates that should happen only when the user clicks the button.
+- It is separate from hook-backed `button` fields. Hooks remain automatic/helper behavior and should not be overloaded for precheck work.
+- In html5 and ui2, action helpers run outside the Job Manager and do not create a run UUID, project lock, cache entry, or job log entry.
+- In ui2, action is implemented in the core ui2 runtime. React/shadcn workbenches receive it through the normal ui2 field bridge; `ui2-react` is not a separate target language for this feature.
+- The field can use normal `repeat` conditions, so an action button can appear only for a selected branch or repeater-controlled section.
+- The helper executable receives JSON on stdin and must return JSON on stdout. Diagnostics should go to stderr.
+- The first implementation requires a logged-in web user and runs in a per-user project action directory: `results/users/<user>/<project>/_actions/<module>/<action>`.
+- If an action creates files that later belong to a run, the wrapper should treat them as prepared data and move or copy them into the run-name module folder during the normal submit/run step. Do not leave final run data only in the action scratch directory.
+
+Example input field:
+
+```
+{
+    "role"       : "input",
+    "id"         : "precheck",
+    "label"      : "Pre-run check",
+    "type"       : "action",
+    "buttontext" : "Precheck",
+    "executable" : "precheck_action",
+    "actiondata" : "_allformdata",
+    "timeout"    : "30"
+}
+```
+
+`actiondata` can be `_allformdata` or a comma-separated list of field ids. The helper response can include:
+
+```
+{
+    "status"  : "pass",
+    "summary" : "Inputs look consistent",
+    "actions" : [
+        {
+            "action" : "set_fields",
+            "fields" : {
+                "precheck_summary" : "checked"
+            }
+        },
+        {
+            "action" : "message",
+            "level"  : "info",
+            "text"   : "Precheck finished"
+        }
+    ]
+}
+```
+
+Supported html5 and ui2 response actions are `set_fields`, `clear_fields`, `message`, and `dialog`. Other language targets should use the same field schema and response vocabulary when they add runtime support.
+
 ## currently defined types
 
 - notes:
@@ -167,6 +217,7 @@
 ||text||yes||yes||no||yes||no||no||no||yes||no||html5-only|| ||[Legacy GenAppTest Examples](Legacy-GenAppTest-Examples)||
 ||textarea||yes||yes||html5-only||yes||no||no||no||yes||no||html5-only||multiline default input not yet supported||[Legacy GenAppTest Examples](Legacy-GenAppTest-Examples)||
 ||checkbox||yes||yes||no||no||no||no||no||yes||html5-only||html5-only||additional 'checked' attribute||[Legacy GenAppTest Examples](Legacy-GenAppTest-Examples)||
+||action||html5/ui2||no||no||no||no||no||no||no||html5/ui2||html5/ui2||explicit user-triggered helper executable for pre-run checks or field updates; target-neutral schema, html5 and ui2 runtime support||none currently||
 ||radio||yes||yes||no||no||no||no||no||yes||no||html5-only||one entry for each button[[br]]name is the name of the radio button (common for all members)[[br]]||[Legacy GenAppTest Examples](Legacy-GenAppTest-Examples)||
 ||listbox||yes||no||no||yes||no||no||no||no||html5-only||html5-only||no required attribute, but it will always have a value [[br]]row spacing minor layout issue on repeater||[Legacy GenAppTest Examples](Legacy-GenAppTest-Examples)||
 ||plot2d||no||yes||no||no||no||no||no||no||no||html5-only||[more info](Reference-2D-Plots) ||[Legacy GenAppTest Examples](Legacy-GenAppTest-Examples)||
