@@ -2,7 +2,7 @@
 
 - [2D plot information](Reference-2D-Plots)
 - [3D plot information](Reference-3D-Plots)
-- [Plotly output](Reference-Plotly)
+- [SASSIE-web plot generation and Plotly output (governing)](Reference-Plotly)
 - [Dynamic plot/html outputs](Reference-Dynamic-Outputs)
 - [NGL viewer](Reference-NGL)
 - [Matplotlib output](Archive-Trac-docs-matplotlib)

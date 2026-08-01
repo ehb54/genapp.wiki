@@ -1,457 +1,192 @@
-# Docs Plotly
+# SASSIE-Web Plot Generation
 
-# plotting with plotly in html5 target language
-- requires genappalpha revision 1469
+This is the governing implementation guide for adding a web plot to any SASSIE
+module. [ehb54/zazzie#184](https://github.com/ehb54/zazzie/issues/184) governs
+the architecture. The experiment in
+[ehb54/zazzie#193](https://github.com/ehb54/zazzie/issues/193) is rejected and
+must not be revived.
 
-- the output type "plotly" should support the full range of plotly plots
-- Plotly can also be used as a bounded dynamic output group when the number of plots is known only at runtime; see [Dynamic Outputs](Reference-Dynamic-Outputs)
-## module.json info
-- in your module json fields, add an output type:plotly
-```
-    ,"fields"   : [
-...
-        {
-            "role"            : "output",
-            "id"              : "myplotid",
-            "label"           : "plotly plot",
-            "type"            : "plotly"
-        }
-...
-    ]
-```
-## json output object info
-- In your module's executable, return a plotly object in your output JSON for the field id.
-- the JSON required in the output field is [Plotly JSON](https://help.plot.ly/json-chart-schema/)
-- e.g. for a simple bar chart, set your output JSON myplotid : 
-```
+## The contract in one paragraph
+
+SASSIE calculates science and writes its normal scientific outputs. When live
+values already belong in the scientific run, SASSIE may also emit small,
+ordered, GUI-neutral runtime events. The `genapp_zazzie` bin driver or a
+module-specific helper converts existing values into an ordinary GenApp
+`plotly` output. The shared GenApp driver runtime carries live updates,
+completion, and reattachment. UI2 renders the plot and owns its visual policy.
+There is no second plotting protocol, recorder, replay store, or plot-specific
+reattachment artifact.
+
+## Ownership
+
+### SASSIE owns
+
+- scientific calculations, algorithms, units, and canonical output files;
+- scientifically meaningful sampling, averaging, interpolation, and derived
+  quantities when they are useful outside the web GUI;
+- ordinary progress or scientific runtime values already produced during a
+  run.
+
+SASSIE must not import Plotly, emit Plotly figures, encode browser layout, or
+create GUI-only dataset/replay machinery.
+
+### The `genapp_zazzie` driver owns
+
+- mapping GenApp inputs to the SASSIE module;
+- using `bin/driver_runtime.py` for progress, lifecycle, queue handling, and
+  established runtime delivery;
+- web-only preparation from existing SASSIE outputs or stream values, such as
+  bounded sampling, combining related series, or converting rows to x/y data;
+- the final ordinary JSON output whose keys match `modules/<module>.json`.
+
+Web-only preparation must not redefine the science or become a canonical
+scientific result.
+
+### UI2 owns
+
+- responsive sizing and resize behavior;
+- fonts, theme colors, trace palette, line/marker styling, margins, and legend
+  placement;
+- modebar, interaction, export, accessibility, empty-state presentation, and
+  final Plotly rendering.
+
+The producer supplies scientific titles, axis names, units, series names,
+axis scale, uncertainty, and subplot relationships. UI2 controls how those
+items look and where presentation-only elements are placed.
+
+## Required implementation
+
+1. **Confirm the data source.** Use existing SASSIE outputs or existing stream
+   values. If a required scientific value is absent, stop and write a plain-
+   language SASSIE-team request. Do not derive missing science in a web driver.
+2. **Declare an ordinary output.** Add a stable `snake_case` output id with
+   `"type" : "plotly"` in `modules/<module>.json`. Preserve existing ids so old
+   jobs can reattach. Use a [dynamic output](Reference-Dynamic-Outputs) only
+   when the number of plots is genuinely runtime-dependent.
+3. **Keep plot preparation local and testable.** Put substantial conversion in
+   `bin/<module>_plotting/` or another clearly module-owned helper. Reuse a
+   shared helper only when it removes real duplication without obscuring the
+   scientific meaning.
+4. **Return ordinary Plotly data.** A plot payload contains `data` and the
+   scientific parts of `layout`. Traces may provide x/y/z values, plot type and
+   mode, series names, axis assignment, uncertainty, and scientific metadata.
+   Layout may provide titles, axis names and units, scale type, and normalized
+   subplot relationships.
+5. **Leave presentation to UI2.** Do not emit fixed width or height, pixel
+   margins, font sizes, theme/background colors, trace colors, line widths,
+   marker sizes, fixed legend coordinates, modebar buttons, or general Plotly
+   `config`. Do not hand-size a plot for either normal or expanded view.
+6. **Use runtime events for live plots.** Events must be ordered, bounded,
+   `snake_case`, GUI-neutral, and contain values rather than renderer objects.
+   Consume them through the established `SASSIE_STREAM`/driver-runtime path.
+   Do not poll files during a run, expose event records in the report textarea,
+   or send unbounded history on every update.
+7. **Make completion authoritative.** On success, the driver's final stdout
+   JSON must include the completed plot under the declared output id. It may
+   read a completed scientific output file once when that is the practical
+   source. Use the normal `final_success_output(...)` pattern where applicable.
+8. **Make reattachment automatic.** A fresh browser reattach must reconstruct
+   the plot from the normal saved final output. It must not depend on browser
+   memory, live events being replayed, a driver process still running, or a
+   plot-specific sidecar file.
+9. **Handle absence honestly.** Omit an optional plot when its option is off or
+   its scientific data is unavailable. Do not return fake zero data or a blank
+   placeholder figure. Use `items: []` only to clear an active dynamic group.
+10. **Preserve command-line behavior.** The SASSIE GUI mimic and non-web run
+    must continue to work without importing or depending on GenApp or Plotly.
+
+Minimal module declaration:
+
+```json
 {
-    "data": [
-        {
-            "x": [
-                "giraffes",
-                "orangutans",
-                "monkeys"
-            ],
-            "y": [
-                20,
-                14,
-                23
-            ],
-            "type": "bar"
-        }
-    ]
+  "role": "output",
+  "id": "scattering_plot",
+  "label": "Scattering profile",
+  "type": "plotly"
 }
 ```
-- or for a line plot
-```
+
+Minimal completed output:
+
+```json
 {
-    "data" : [
-        {
-          "x": [1, 2, 3, 4],
-          "y": [10, 15, 13, 17],
-          "mode": "markers",
-          "marker": {
-            "color": "rgb(219, 64, 82)",
-            "size": 12
-          }
-        },
-        {
-          "x" : [2, 3, 4, 5],
-          "y" : [16, 5, 11, 9],
-          "mode" : "lines",
-          "line" : {
-            "color" : "rgb(55, 128, 191)",
-            "width": 3
-          }
-        },
-        {
-          "x" : [1, 2, 3, 4],
-          "y" : [12, 9, 15, 12],
-          "mode" : "lines+markers",
-          "marker" : {
-            "color" : "rgb(128, 0, 128)",
-            "size": 8
-          },
-          "line" : {
-            "color" : "rgb(128, 0, 128)",
-            "width" : 1
-          }
-        }
-        ],
-    "layout" : {
-        "title" : "Line and Scatter Styling"
-    }
-}
-```
-- or something fancier
-```
-{
+  "scattering_plot": {
     "data": [
-        {
-            "name": "Col2",
-            "uid": "babced",
-            "fillcolor": "rgb(224, 102, 102)",
-            "y": [
-                "17087182",
-                "29354370",
-                "38760373",
-                "40912332",
-                "51611646",
-                "64780617",
-                "85507314",
-                "121892559",
-                "172338726",
-                "238027855",
-                "206956723",
-                "346004403",
-                "697089489",
-                "672985183",
-                "968882453",
-                "863105652",
-                "1068513050"
-            ],
-            "x": [
-                "2000-01-01",
-                "2001-01-01",
-                "2002-01-01",
-                "2003-01-01",
-                "2004-01-01",
-                "2005-01-01",
-                "2006-01-01",
-                "2007-01-01",
-                "2008-01-01",
-                "2009-01-01",
-                "2010-01-01",
-                "2011-01-01",
-                "2012-01-01",
-                "2013-01-01",
-                "2014-01-01",
-                "2015-01-01",
-                "2016-01-01"
-            ],
-            "fill": "tonexty",
-            "type": "scatter",
-            "mode": "none"
-        }
+      {
+        "type": "scatter",
+        "mode": "lines",
+        "name": "calculated intensity",
+        "x": [0.01, 0.02, 0.03],
+        "y": [1.0, 0.82, 0.67]
+      }
     ],
     "layout": {
-        "autosize": false,
-        "title": "Total Number of Websites",
-        "yaxis": {
-            "range": [
-                0,
-                1124750578.9473684
-            ],
-            "type": "linear",
-            "autorange": true,
-            "title": ""
-        },
-        "height": 500,
-        "width": 800,
-            "xaxis": {
-            "tickformat": "%Y",
-            "title": "livestats",
-            "showgrid": false,
-            "range": [
-                946702800000,
-                1451624400000
-            ],
-            "type": "date",
-            "autorange": true
-        }
+      "title": "Scattering profile",
+      "xaxis": {"title": "q (1/Å)", "type": "log"},
+      "yaxis": {"title": "I(q)", "type": "log"}
     }
-}
-```
-- a side-by-side plot
-```
-{
-    "data" : [
-        {
-            "x": [1, 2, 3],
-            "y": [4, 5, 6],
-            "type": "scatter"
-        },
-        {
-            "x": [20, 30, 40],
-            "y": [50, 60, 70],
-            "xaxis": "x2",
-            "yaxis": "y2",
-            "type": "scatter"
-        }
-    ],
-    "layout" : {
-        "xaxis": {
-            "domain": [0, 0.45]
-        },
-        "yaxis2": {
-            "anchor": "x2"
-        },
-        "xaxis2": {
-            "domain": [0.55, 1]
-        }
-    }
-}
-```
-- further examples of plotly charts can be found at the [Plotly javascript reference](https://plot.ly/javascript/), but note in the javascript examples, they are mostly broken up in to variables (var trace1 = ...) whereas for Plotly JSON, you need to encapsulate as a single object.
-- full reference is here https://plotly.com/javascript/reference/
-- layout : height & width might be useful if you do not want to take up the whole width
-- responsive resizing is not implemented, but can be added upon request
-
-## python example
-- given the module/plotlytest.json containing
-```
-{
-    "moduleid" : "plotlytest"
-    ,"label"    : "Plotly Test"
-    ,"help"     : "help for Plotly"
-    ,"executable"   : "plotlytest"
-    ,"fields"   : [
-        {
-            "role"            : "output"
-            ,"id"              : "barchart"
-            ,"label"           : "Example Barchart"
-            ,"type"            : "plotly"
-        }
-        ,{
-            "role"            : "output"
-            ,"id"              : "lineplot"
-            ,"label"           : "Example lineplot"
-            ,"type"            : "plotly"
-        }
-    ]
+  }
 }
 ```
 
-- and a menu.json with 
-```
-...
-            "modules" : [
-...
-                ,{
-                    "id" : "plotlytest"
-                    ,"label" : "Plotly Test"
-                }
-...
-```
+The example intentionally contains no dimensions, colors, fonts, margins, or
+toolbar configuration.
 
-- and a bin/plotlytest containing
-- N.B. make sure bin/plotlytest is set executable (chmod +x bin/plotlytest)
-```
-#!/usr/bin/python
-import json, sys, StringIO
+## Dynamic and live output rules
 
-if __name__=='__main__':
+- For a runtime-dependent number of plots, declare one dynamic `plotly`
+  template with `"dynamicoutput" : "true"`, a unique `idprefix`, and a
+  conservative `max`. Return the group key with `items`, each containing the
+  ordinary plot payload in `value`.
+- Omit an inactive optional group. Do not create a maximum set of blank static
+  fields.
+- A live update uses the same declared output id and payload shape as the final
+  output. The final output replaces the live projection and is the reattach
+  source.
+- Bound live trace history and update frequency for browser and transport
+  stability. The normal scientific output remains complete.
+- Runtime event sequence numbers are monotonic within one job. Ignore duplicate
+  or out-of-order events rather than redrawing stale state.
 
-# get JSON input object / not used in this example
-        argv_io_string = StringIO.StringIO(sys.argv[1])
-        json_variables = json.load(argv_io_string)
+## Forbidden architecture
 
-# setup basic output object
+Do not introduce or require:
 
-        output = {}
+- a GenApp `semantic_plot` field type;
+- SASSIE `scientific_dataset.py` or scientific dataset recorders for plotting;
+- dataset revision, recorder, or replay machinery;
+- `.scientific_datasets.json` or another plot-specific reattach sidecar;
+- a second plot transport beside the established driver/runtime path;
+- live file polling;
+- a migration-status registry as an implementation dependency;
+- renderer objects or GUI presentation policy in SASSIE.
 
-# define a barchart
+## Verification gate
 
-        barchart = {
-                "data": [
-                        {
-                                "x": [
-                                        "giraffes",
-                                        "orangutans",
-                                        "monkeys"
-                                ],
-                                "y": [
-                                        20,
-                                        14,
-                                        23
-                                ],
-                                "type": "bar"
-                        }
-                ]
-        }
+Before calling a new plot complete, verify:
 
+- helper/driver tests preserve scientific values, units, ordering, uncertainty,
+  and optional-mode behavior;
+- runtime tests cover ordered live updates, bounded history, completion, and
+  failure without leaking structured events into report text;
+- final JSON contains the declared plot output and no prohibited presentation
+  keys;
+- normal view, expanded view, return to normal, completion, and fresh-window
+  reattachment work on the deployed server;
+- zero/empty data and every relevant optional input mode behave intentionally;
+- the GUI mimic and command-line workflow remain independent of web plotting.
 
-# define a line plot
+Detailed acceptance is tracked in the checked-in
+[Plotting Acceptance Matrix](https://github.com/ehb54/genapp/blob/php7designer/doc/Plotting-Acceptance-Matrix.md).
+A module-specific display defect does not justify a new plotting architecture;
+first determine whether the defect is in the science values, driver
+preparation, shared runtime, or UI2 rendering.
 
-        lineplot = {
-                "data" : [
-                        {
-                                "x": [1, 2, 3, 4],
-                                "y": [10, 15, 13, 17],
-                                "mode": "markers",
-                                "marker": {
-                                        "color": "rgb(219, 64, 82)",
-                                        "size": 12
-                                }
-                        },
-                        {
-                                "x" : [2, 3, 4, 5],
-                                "y" : [16, 5, 11, 9],
-                                "mode" : "lines",
-                                "line" : {
-                                        "color" : "rgb(55, 128, 191)",
-                                        "width": 3
-                                }
-                        },
-                        {
-                                "x" : [1, 2, 3, 4],
-                                "y" : [12, 9, 15, 12],
-                                "mode" : "lines+markers",
-                                "marker" : {
-                                        "color" : "rgb(128, 0, 128)",
-                                        "size": 8
-                                },
-                                "line" : {
-                                        "color" : "rgb(128, 0, 128)",
-                                        "width" : 1
-                                }
-                        }
-                ],
-                "layout" : {
-                        "title" : "Line and Scatter Styling"
-                }
-        }
-        
-# you can also work with these dicts directly
-        lineplot['data'][0]['y'] = [20, 10, 15, 23]
+## Preflight for any plot change
 
-# a combination of using the json format as above and then setting the variable values afterwards
-#  (e.g. during computation) is a reasonable pattern to use
-
-# populate output object
-
-        output['barchart'] = barchart;
-        output['lineplot'] = lineplot;
-
-# output the final json object
-# N.B. make sure you do not output anything else to standard output (i.e. via print or other)
-#      that will be attempted to be read as JSON and you will get an error 
-
-        print(json.dumps(output))
-```
-
-## python streaming example
-- this method utilized the genapp.py module for messaging
-- module definitions as above for the python example
-
-```
-#!/usr/bin/python
-import json, sys, time
-try:
-    from StringIO import StringIO ## for Python 2
-except ImportError:
-    from io import StringIO ## for Python 3
-import time
-
-if ( sys.version_info[0] == 2 ):
-    from genapp import genapp ## python2
-else:
-    from genapp3 import genapp ## python3
-
-if __name__=='__main__':
-
-        argv_io_string = StringIO(sys.argv[1])
-        json_variables = json.load(argv_io_string)
-
-        ### initialize the genapp object
-        ga = genapp( json_variables )
-
-        output = {}
-        output['plotbar'] = {
-                "data": [
-                        {
-                                "x": [
-                                        "giraffes",
-                                        "orangutans",
-                                        "monkeys"
-                                ],
-                                "y": [
-                                        20,
-                                        14,
-                                        23
-                                ],
-                                "type": "bar"
-                        }
-                ]
-        }
-
-        output['plotline'] = {
-                "data" : [
-                        {
-                                "x": [1, 2, 3, 4],
-                                "y": [10, 15, 13, 17],
-                                "mode": "markers",
-                                "marker": {
-                                        "color": "rgb(219, 64, 82)",
-                                        "size": 12
-                                }
-                        },
-                        {
-                                "x" : [2, 3, 4, 5],
-                                "y" : [16, 5, 11, 9],
-                                "mode" : "lines",
-                                "line" : {
-                                        "color" : "rgb(55, 128, 191)",
-                                        "width": 3
-                                }
-                        },
-                        {
-                                "x" : [1, 2, 3, 4],
-                                "y" : [12, 9, 15, 12],
-                                "mode" : "lines+markers",
-                                "marker" : {
-                                        "color" : "rgb(128, 0, 128)",
-                                        "size": 8
-                                },
-                                "line" : {
-                                        "color" : "rgb(128, 0, 128)",
-                                        "width" : 1
-                                }
-                        }
-                ],
-                "layout" : {
-                        "title" : "Line and Scatter Styling"
-                }
-        }
-
-        # send both plots to the UI via tcpmessage
-        ga.tcpmessage( output )
-
-        time.sleep(5)
-
-        # add a plot point to 'plotbar'
- 
-        output['plotbar']['data'][0]['x'].append( "llamas" )
-        output['plotbar']['data'][0]['y'].append( "17" )
-
-        # update the UI via tcpmessage
-
-        ga.tcpmessage( { "plotbar" : output['plotbar'] } )
-
-        time.sleep(5)
-
-        # add another plot point to 'plotbar'
-
-        output['plotbar']['data'][0]['x'].append( "alpacas" )
-        output['plotbar']['data'][0]['y'].append( "22" )
-
-        # change values for the 2nd data trace (index 1) of 'plotline'
-
-        output['plotline']['data'][1]['y'] = [ 9, 7, 3, 6 ];
-
-        # update both plots in a single tcpmessage
-        ga.tcpmessage( { "plotbar" : output['plotbar'], "plotline" : output['plotline'] } )
-
-        time.sleep(5)
-
-        # change values for the 2nd data trace of plotline again for the final output
-
-        output['plotline']['data'][1]['y'] = [ 17, 6, 12, 5 ];
-
-        # optional debugging output to the textarea
-        output['_textarea'] = "JSON output from executable:\n" + json.dumps( output, indent=4 ) + "\n\n";
-        output['_textarea'] += "JSON input to executable:\n" + json.dumps( json_variables, indent=4 ) + "\n";
-
-        # output final object to the UI
-        print(json.dumps(output))
-```
+Read the applicable `AGENTS.md` files in `genapp`, `genapp_zazzie`, and
+`madscatt/zazzie`. Report the three guardrail hashes, issue
+`ehb54/zazzie#184`, whether SASSIE changes are required, and whether a shared
+driver/helper gap exists. Preserve unrelated work and do not move to another
+module group until the current reference work passes its deployed acceptance
+checks.
