@@ -43,6 +43,7 @@ Core GenApp reference pages migrated from the Trac `docs_*` cluster.
 - [Docs Plot3D](Reference-3D-Plots)
 - [Docs Plot Bokeh](Archive-Trac-docs-plot-bokeh)
 - [Docs Plotly](Reference-Plotly)
+- [Docs Plot Presentation](Reference-Plot-Presentation)
 - [Docs Port Pool](Archive-Trac-docs-port-pool)
 - [Docs Projects Files](Archive-Trac-docs-projects-files)
 - [Docs Question Response](Archive-Trac-docs-question-response)
