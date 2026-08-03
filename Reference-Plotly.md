@@ -6,9 +6,6 @@ the architecture. The experiment in
 [ehb54/zazzie#193](https://github.com/ehb54/zazzie/issues/193) is rejected and
 must not be revived.
 
-For the artist-facing UI2 visual layer built on this contract, see
-[Plot Presentation](Reference-Plot-Presentation).
-
 ## The contract in one paragraph
 
 SASSIE calculates science and writes its normal scientific outputs. When live
