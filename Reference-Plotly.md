@@ -182,6 +182,17 @@ A module-specific display defect does not justify a new plotting architecture;
 first determine whether the defect is in the science values, driver
 preparation, shared runtime, or UI2 rendering.
 
+## SASSIE-web presentation authoring
+
+SASSIE-web adds an application-owned artist-facing YAML layer above this
+generic contract. Administrators use the
+[Plot Presentation Lab](https://zazzie3.genapp.rocks/sassie3/ui2/plot-presentation-lab/)
+to draft those SASSIE-web profiles. The Lab and its
+[user guide](https://github.com/ehb54/zazzie/blob/main/docs/plot_presentation_lab_user_guide.md)
+and [option glossary](https://github.com/ehb54/zazzie/blob/main/docs/plot_presentation_options_glossary.md)
+must not be treated as a generic GenApp presentation feature or producer-side
+plot contract.
+
 ## Preflight for any plot change
 
 Read the applicable `AGENTS.md` files in `genapp`, `genapp_zazzie`, and
