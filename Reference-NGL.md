@@ -82,6 +82,9 @@
       - "loadparams" : "ext" is an optional file extension to determine file type (if not specified in "loadname").
       - "loadparams" : "name" is an optional name for the data
       - "loadparams" : "asTrajectory" is optional, but *required* for multimodel PDB's to be used as trajectories
+    - optional module JSON `viewer.trajectory.superpose` controls NGL trajectory-frame superposition for both file-backed and embedded multimodel trajectories
+      - omit it to retain NGL's bundled default
+      - set it to `false` to display the producer's saved coordinate frame directly; this does not alter the structure or trajectory files
     - "representation" is an optional startup representation
       - default "cartoon"
       - possibilities:
