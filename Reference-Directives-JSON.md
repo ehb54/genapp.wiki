@@ -22,6 +22,20 @@ To create a tab for "docs", you need to include the following:
   - somedirectory/"menu"/"menu".html for menu choice help
   - somedirectory/"menu"/"module"/"module".html for module help
 
+## UI2 account avatar
+
+UI2 applications can optionally identify an application-owned account-menu
+image. The path is relative to the generated `output/ui2/` directory:
+
+```
+   "ui2_account_avatar" : "pngs/account-avatar.png"
+```
+
+Place the asset in `<application>/ui2/add/pngs/account-avatar.png` so it is
+copied only for that application. UI2 uses a neutral initials glyph when this
+optional directive is absent or the asset cannot be loaded. Do not place an
+application logo or avatar in the GenApp core asset tree.
+
 ## journaling
 
 The mongodb currently used by the html5/php backend can support journaling and this is recommended.
