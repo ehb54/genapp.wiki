@@ -2,6 +2,19 @@
 
 # NGL molecular viewer
 
+## Component placement
+
+UI2 molecular outputs can opt into a generic builder interaction with
+`viewer.capabilities.component_placement: true` and
+`viewer.placement.transform_field`. The payload supplies two or more
+independent `components`, each with a structure URL and optional row-major
+`initial_transform`. The first component is fixed; users select and drag later
+components to move or rotate them, with Shift-drag moving in depth.
+
+The viewer writes all rigid 4 by 4 matrices as JSON into the declared input.
+The scientific module validates and applies them. Existing NGL outputs are
+unchanged unless they opt in.
+
 - [NGL](http://nglviewer.org) provides a WebGL based molecular viewer
 - examples
   - ![ngltest1.png](images/ngltest1.png)
