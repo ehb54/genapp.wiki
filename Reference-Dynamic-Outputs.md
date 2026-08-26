@@ -20,6 +20,7 @@ Declare a normal output field and add:
 - `idprefix`: required prefix for generated instance ids
 - `max`: required positive integer cap on generated instances
 - optional trusted renderer settings such as `width`, `height`, `multiple`, `append`, `rows`, `cols`, plot controls, or viewer settings, depending on the output type
+- optional `dynamic_item_labels: "hidden"` for a dynamic `plotly` output when each Plotly figure already has a canonical title and the surrounding UI2 item heading would repeat it
 
 Example:
 
@@ -34,6 +35,13 @@ Example:
     "max"           : "4"
 }
 ```
+
+Dynamic Plotly item labels are shown by default. The UI2-only
+`dynamic_item_labels: "hidden"` setting suppresses the surrounding HTML item
+heading while retaining each runtime item `label` in the result payload and
+leaving the Plotly figure title, data, axes, output id, and reattachment payload
+unchanged. The setting is ignored for non-Plotly dynamic outputs and does not
+change HTML5 label behavior.
 
 ## Executable Output
 
