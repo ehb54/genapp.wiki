@@ -54,6 +54,12 @@ The producer supplies scientific titles, axis names, units, series names,
 axis scale, uncertainty, and subplot relationships. UI2 controls how those
 items look and where presentation-only elements are placed.
 
+For multi-subplot figures, an application view may opt into
+`plotPresentation.axisTitleOverflow: "wrap"`. UI2 measures plain axis titles
+against the rendered axis span and wraps them at word boundaries and approved
+separators as the pane changes size. Producers retain plain semantic titles and
+must not insert responsive `<br>` markup into final output.
+
 The detailed normative sources are the checked-in
 [Plotting Architecture](https://github.com/ehb54/genapp/blob/php7designer/doc/Plotting-Architecture.md)
 and
