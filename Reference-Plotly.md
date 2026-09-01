@@ -54,6 +54,57 @@ The producer supplies scientific titles, axis names, units, series names,
 axis scale, uncertainty, and subplot relationships. UI2 controls how those
 items look and where presentation-only elements are placed.
 
+The detailed normative sources are the checked-in
+[Plotting Architecture](https://github.com/ehb54/genapp/blob/php7designer/doc/Plotting-Architecture.md)
+and
+[UI2 Core Extension Policy](https://github.com/ehb54/genapp/blob/php7designer/doc/UI2-Core-Extension-Policy.md).
+
+## Standard UI2 Plotly toolbar
+
+UI2 owns the general Plotly configuration, controls, responsive toolbar
+geometry, export behavior, and accessibility. Producers and application
+drivers must not supply the standard toolbar layout.
+
+The standard toolbar provides:
+
+- responsive rendering and scroll-wheel zoom;
+- PNG export at scale 2;
+- the ordinary Plotly navigation controls and compatible spike-line and hover
+  controls for the current figure type;
+- removal of box-select, lasso-select, retired cloud, and Chart Studio
+  controls;
+- one horizontal toolbar lane that scrolls horizontally in a narrow pane
+  instead of wrapping into the scientific content; and
+- UI2-owned legend placement and reserved spacing so the toolbar, legends,
+  axes, and data do not overlap.
+
+Every available control has a mouse-hover tooltip and an accessible name.
+Keyboard focus reveals hover-hidden controls and visibly identifies the
+focused control. Enter and Space perform the same action as a mouse click after
+initial rendering, relayout, responsive resizing, and live updates.
+
+The exact controls depend on what the Plotly figure type supports. Do not use a
+fixed universal control count as a compatibility or acceptance requirement.
+
+## Local Chart Editor capability
+
+An application with a local Plotly Chart Editor may opt in once through these
+UI2 directives:
+
+- `ui2_plotly_chart_editor`;
+- `ui2_plotly_chart_editor_url`; and
+- `ui2_plotly_chart_editor_target`.
+
+UI2 owns the optional pencil control and applies it without duplication to
+static, dynamic, live, completed, and reattached figures. It opens the editor
+using the declared target, which defaults to `_blank`, and transfers the
+displayed traces and layout. Responsive display `width` and `height` are
+removed from the editor handoff so the editor can size the figure itself.
+
+Legacy figure-level `config.genapp_chart_editor` remains a compatibility
+override, including explicit disable behavior. Drivers must not duplicate the
+application default or provide toolbar geometry.
+
 ## Required implementation
 
 1. **Confirm the data source.** Use existing SASSIE outputs or existing stream
@@ -173,6 +224,17 @@ Before calling a new plot complete, verify:
   keys;
 - normal view, expanded view, return to normal, completion, and fresh-window
   reattachment work on the deployed server;
+- toolbar controls have correct tooltip and accessibility names, visible
+  keyboard focus, and matching mouse, Enter, and Space activation;
+- a narrow pane retains a single horizontally scrollable toolbar lane without
+  overlap with legends, axes, or scientific data;
+- local-editor behavior works without duplicate controls in normal,
+  expanded/restored, live where applicable, completed, and fresh-window
+  reattached figures;
+- the editor receives the displayed data and layout, excludes responsive
+  display dimensions, and preserves the established JSON/CSV workflow;
+- representative toolbar and editor checks still pass after relayout,
+  responsive resizing, and live updates;
 - zero/empty data and every relevant optional input mode behave intentionally;
 - the GUI mimic and command-line workflow remain independent of web plotting.
 
@@ -191,7 +253,9 @@ to draft those SASSIE-web profiles. The Lab and its
 [user guide](https://github.com/ehb54/zazzie/blob/main/docs/plot_presentation_lab_user_guide.md)
 and [option glossary](https://github.com/ehb54/zazzie/blob/main/docs/plot_presentation_options_glossary.md)
 must not be treated as a generic GenApp presentation feature or producer-side
-plot contract.
+plot contract. As an application-owned preview surface, the Lab must consume or
+faithfully reproduce the standard UI2 toolbar, accessibility, and responsive
+sizing policy rather than define an independent toolbar contract.
 
 ## Preflight for any plot change
 
