@@ -60,6 +60,13 @@ against the rendered axis span and wraps them at word boundaries and approved
 separators as the pane changes size. Producers retain plain semantic titles and
 must not insert responsive `<br>` markup into final output.
 
+For explanatory text that must remain inside a figure, the producer may give
+an annotation a stable opaque `name`. An application view may map that name
+through `plotPresentation.annotationPlacement` to `above_plot`. UI2 measures
+and stacks selected annotations in a responsive lane above the plotting area
+without mutating the saved source figure. Unselected annotations retain their
+declared Plotly behavior.
+
 The detailed normative sources are the checked-in
 [Plotting Architecture](https://github.com/ehb54/genapp/blob/php7designer/doc/Plotting-Architecture.md)
 and
