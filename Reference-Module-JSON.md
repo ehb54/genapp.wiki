@@ -177,11 +177,21 @@ Example input field:
     "buttontext" : "Precheck",
     "executable" : "precheck_action",
     "actiondata" : "_allformdata",
+    "actionfiledata" : "primary_input_file",
     "timeout"    : "30"
 }
 ```
 
-`actiondata` can be `_allformdata` or a comma-separated list of field ids. The helper response can include:
+`actiondata` can be `_allformdata` or a comma-separated list of field ids.
+
+`actionfiledata` is optional. When present, it is a comma-separated list of
+declared file-field ids that this action stages and validates. This is useful
+when a module has mutually exclusive file-input branches and an action uses
+only one branch. Without `actionfiledata`, the endpoint retains the original
+behavior and stages all declared file fields. Empty, unknown, and non-file ids
+are rejected as configuration errors.
+
+The helper response can include:
 
 ```
 {
