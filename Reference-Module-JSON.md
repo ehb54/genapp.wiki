@@ -187,9 +187,11 @@ Example input field:
 `actionfiledata` is optional. When present, it is a comma-separated list of
 declared file-field ids that this action stages and validates. This is useful
 when a module has mutually exclusive file-input branches and an action uses
-only one branch. Without `actionfiledata`, the endpoint retains the original
-behavior and stages all declared file fields. Empty, unknown, and non-file ids
-are rejected as configuration errors.
+only one branch. The reserved exact value `_none` declares an action that
+stages and validates no files; it cannot be combined with file-field ids.
+Without `actionfiledata`, the endpoint retains the original behavior and stages
+all declared file fields. Empty, mixed, unknown, and non-file declarations are
+rejected as configuration errors.
 
 The helper response can include:
 
